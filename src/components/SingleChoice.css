@@ -1,0 +1,1565 @@
+/* SingleChoice Component Styles - Corporate Design */
+
+.single-choice-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  font-family: 'ROBOTO_R', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Question Header - Corporate Design */
+.question-header {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.question-title {
+  font-family: 'ROBOTO_B', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #374151;
+  margin: 0 0 12px 0;
+  text-align: left;
+}
+
+.question-text {
+  font-size: 1.125rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Instruction Section - Corporate Design */
+.instruction-section {
+  margin-bottom: 16px;
+  background-color: white;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+
+.instruction-text {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.submit-highlight {
+  color: #3685C0;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* Note Section - Corporate Design */
+.note-section {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+}
+
+.note-text {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Options Container - Corporate Design */
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+/* True/False List Container - Vertical Layout */
+.true-false-list-container {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  gap: 8px;
+}
+
+/* Radio Option - Corporate Design */
+.radio-option {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 8px 10px;
+  margin: 0;  
+  background: transparent;
+  border: none;
+}
+
+.radio-option:hover:not(.view-mode) {
+  /* transform: translateY(-1px); */
+}
+
+.radio-option.selected {
+  background: transparent;
+  border: none;
+}
+
+/* Radio Button Container */
+.radio-button-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
+/* Radio Input - Hidden */
+.radio-input {
+  display: none;
+}
+
+/* Radio Label */
+.radio-label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  padding: 8px 0;
+  gap: 12px;
+  position: relative;
+}
+
+/* Radio Icon - Corporate Design */
+.radio-icon-container {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.radio-icon {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  background-color: white;
+  position: relative;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.radio-icon.selected {
+  border-color: #3685C0;
+  background-color: #3685C0;
+}
+
+.radio-icon.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.radio-icon.unselected {
+  border-color: #e2e8f0;
+  background-color: white;
+}
+
+/* Radio Text */
+.radio-text {
+  flex: 1;
+  font-size: 1rem;
+  color: #374151;
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* View Mode Styles */
+.radio-option.view-mode {
+  cursor: default;
+}
+
+.radio-option.view-mode:hover {
+  transform: none;
+}
+
+.radio-input:disabled {
+  cursor: default;
+}
+
+/* Simple Options Container - No Background */
+.simple-options-container {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  gap: 8px;
+}
+
+/* Simple Radio Option - Clean Design (Legacy) */
+.simple-radio-option {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 8px 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+}
+
+.simple-radio-option:hover:not(.view-mode) {
+  /* transform: translateY(-1px); */
+}
+
+.simple-radio-option.selected {
+  background: transparent;
+  border: none;
+}
+
+/* Simple Radio Button - Clean Design (Legacy) */
+.simple-radio-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.simple-radio-button input[type="radio"] {
+  display: none;
+}
+
+.simple-radio-label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  padding: 8px 0;
+  gap: 12px;
+}
+
+.simple-radio-custom {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  background-color: white;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.simple-radio-option.selected .simple-radio-custom {
+  border-color: #3685c0;
+  background-color: #3685c0;
+}
+
+.simple-radio-option.selected .simple-radio-custom::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.simple-option-text {
+  flex: 1;
+  font-size: 1rem;
+  color: #374151;
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* View Mode Styles for Simple Radio (Legacy) */
+.simple-radio-option.view-mode {
+  cursor: default;
+}
+
+.simple-radio-option.view-mode:hover {
+  transform: none;
+}
+
+.simple-radio-button input[type="radio"]:disabled {
+  cursor: default;
+}
+
+/* True/False Container - Vertical List Design */
+.true-false-container {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+/* True/False Option - Simple Design (Legacy) */
+.true-false-option {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+}
+
+.true-false-option:hover:not(.view-mode) {
+  /* transform: translateY(-1px); */
+}
+
+.true-false-option.selected {
+  background: transparent;
+  border: none;
+}
+
+/* True/False Radio Button - Simple Design (Legacy) */
+.true-false-radio-button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.true-false-radio-button input[type="radio"] {
+  display: none;
+}
+
+.true-false-radio-label {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  padding: 8px 0;
+  gap: 12px;
+}
+
+.true-false-radio-custom {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  background-color: white;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.true-false-option.selected .true-false-radio-custom {
+  border-color: #3685c0;
+  background-color: #3685c0;
+}
+
+.true-false-option.selected .true-false-radio-custom::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.true-false-option-text {
+  flex: 1;
+  font-size: 1.1rem;
+  color: #374151;
+  line-height: 1.4;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* View Mode Styles for True/False (Legacy) */
+.true-false-option.view-mode {
+  cursor: default;
+}
+
+.true-false-option.view-mode:hover {
+  transform: none;
+}
+
+.true-false-radio-button input[type="radio"]:disabled {
+  cursor: default;
+}
+
+/* Option Item - Corporate Design (Legacy) */
+.option-item {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  padding: 16px 20px;
+  border: 1px solid #e5e7eb;
+  background: white;
+  position: relative;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.option-item:hover:not(.view-mode) {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.option-item.selected {
+  background-color: #eff6ff;
+  border-color: #3685C0;
+  box-shadow: 0 2px 8px rgba(54, 133, 192, 0.15);
+}
+
+/* Side Media Option - Corporate Design (Legacy) */
+.option-item.side-media-option {
+  padding: 16px 20px;
+  background-color: white;
+  margin-bottom: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.option-item.side-media-option:hover:not(.view-mode) {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.option-item.side-media-option.selected {
+  background-color: #eff6ff;
+  border-color: #3685C0;
+  box-shadow: 0 2px 8px rgba(54, 133, 192, 0.15);
+}
+
+.option-item.side-media-option .option-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.option-item.side-media-option .side-media {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #f8fafc;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.option-item.side-media-option .side-media img,
+.option-item.side-media-option .side-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.option-item.side-media-option:hover .side-media {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  /* transform: translateY(-1px); */
+}
+
+.option-item.side-media-option.selected .side-media {
+  border-color: #3685C0;
+  box-shadow: 0 4px 8px rgba(54, 133, 192, 0.25);
+}
+
+/* Radio Button - Corporate Design (Legacy) */
+.radio-button {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.radio-button input[type="radio"] {
+  display: none;
+}
+
+.radio-label {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  cursor: pointer;
+  padding: 4px 0;
+  gap: 10px;
+}
+
+.radio-custom {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  background-color: white;
+  position: relative;
+  margin-top: 2px;
+  transition: all 0.2s ease;
+}
+
+.option-item.selected .radio-custom {
+  border-color: #3685C0;
+  background-color: #3685C0;
+  box-shadow: 0 2px 4px rgba(54, 133, 192, 0.3);
+}
+
+.option-item.selected .radio-custom::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 1.2rem;
+  color: #374151;
+  line-height: 1.4;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* View Mode Styles */
+.option-item.view-mode {
+  cursor: default;
+}
+
+.option-item.view-mode:hover {
+  background-color: transparent;
+}
+
+.radio-button input[type="radio"]:disabled {
+  cursor: default;
+}
+
+
+/* Submit Button - Corporate Design */
+.submit-section {
+  margin-top: 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.submit-button {
+  background: linear-gradient(135deg, #3685C0 0%, #2563eb 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-family: 'ROBOTO_M', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+  box-shadow: 0 2px 4px rgba(54, 133, 192, 0.2);
+}
+
+.submit-button:hover:not(.disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(54, 133, 192, 0.3);
+  transform: translateY(-1px);
+}
+
+.submit-button:active:not(.disabled) {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(0);
+}
+
+.submit-button.disabled {
+  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+  color: #f1f5f9;
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+.submit-button.disabled:hover {
+  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== SINGLE CHOICE TEMPLATE STYLES ===== */
+
+/* Text Only Single Choice Options - Corporate Design */
+.text-only-radio-option {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 12px;
+  cursor: pointer;
+  background-color: transparent;
+  min-height: auto;
+  transition: all 0.2s ease;
+  max-width: 80%;
+  box-shadow: none;
+}
+
+/* View Mode Styles for Text Only Radio Option */
+.text-only-radio-option.view-mode {
+  cursor: default;
+  transition: none;
+}
+
+.text-only-radio-option.view-mode:hover {
+  transform: none;
+  background-color: transparent;
+}
+
+.text-only-radio-option:hover:not(.view-mode) {
+  background-color: transparent;
+  transform: none;
+}
+
+.text-only-radio-option.selected {
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.text-only-radio-option .radio-button-container {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+}
+
+.text-only-radio-option .radio-text {
+  flex: 1;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* Side Media Single Choice Options - Corporate Design */
+.side-media-radio-option {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 12px;
+  cursor: pointer;
+  background-color: transparent;
+  min-height: auto;
+  transition: all 0.2s ease;
+  width: 100%;
+  box-shadow: none;
+}
+
+/* View Mode Styles for Side Media Radio Option */
+.side-media-radio-option.view-mode {
+  cursor: default;
+  transition: none;
+}
+
+.side-media-radio-option.view-mode:hover {
+  transform: none;
+  background-color: transparent;
+}
+
+.side-media-radio-option:hover:not(.view-mode) {
+  background-color: transparent;
+  transform: none;
+}
+
+.side-media-radio-option.selected {
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.side-media-radio-option .option-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+}
+
+.side-media-radio-option .side-media {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.side-media-radio-option .side-media img,
+.side-media-radio-option .side-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.side-media-radio-option .option-text {
+  flex: 1;
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.side-media-radio-option .radio-button-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+/* Image with Text Single Choice Options - Corporate Design */
+.image-text-radio-option {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  width: 200px;
+  height: 175px;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 8px;
+  opacity: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+/* View Mode Styles for Image Text Radio Option */
+.image-text-radio-option.view-mode {
+  cursor: default;
+  transition: none;
+}
+
+.image-text-radio-option.view-mode:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.image-text-radio-option:hover:not(.view-mode) {
+  transform: translateY(-2px);
+  border-color: #d1d5db;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.image-text-radio-option.selected {
+  border-color: #3685C0;
+  box-shadow: 0 4px 12px rgba(54, 133, 192, 0.25);
+}
+
+.image-text-radio-option .image-section {
+  position: relative;
+  width: 100%;
+  height: 135px;
+  min-height: 135px;
+  background-color: #f8f9fa;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+  border: none;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.image-text-radio-option .image-section img,
+.image-text-radio-option .image-section video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px 6px 0 0;
+  padding: 8px;
+}
+
+.image-text-radio-option .radio-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 25px;
+  height: 25px;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background-color: white;
+  border-radius: 50%;
+  border: 2px solid #e2e8f0;
+}
+
+.image-text-radio-option .radio-icon.selected {
+  border-color: #3685C0;
+  background-color: #3685C0;
+}
+
+.image-text-radio-option .radio-icon.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.image-text-radio-option .radio-icon.unselected {
+  border-color: #e2e8f0;
+  background-color: white;
+}
+
+.image-text-radio-option .text-section {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  background: transparent;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.image-text-radio-option .text-section .option-text {
+  font-size: 0.9rem;
+  text-align: center;
+  font-weight: 400;
+  color: #333;
+  display: block;
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.4;
+}
+
+/* Image with Text and Side Media Single Choice Options - Corporate Design */
+.image-text-side-media-radio-option {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: white;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  position: relative;
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* View Mode Styles for Image Text Side Media Radio Option */
+.image-text-side-media-radio-option.view-mode {
+  cursor: default;
+  transition: none;
+}
+
+.image-text-side-media-radio-option.view-mode:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.image-text-side-media-radio-option:hover:not(.view-mode) {
+  transform: translateY(-2px);
+  border-color: #d1d5db;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.image-text-side-media-radio-option.selected {
+  border-color: #3685C0;
+  box-shadow: 0 4px 12px rgba(54, 133, 192, 0.25);
+}
+
+.image-text-side-media-radio-option .image-section {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  background-color: #f8f9fa;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+  border: none;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.image-text-side-media-radio-option .image-section img,
+.image-text-side-media-radio-option .image-section video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px 6px 0 0;
+  padding: 8px;
+}
+
+.image-text-side-media-radio-option .radio-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  background-color: white;
+  border-radius: 50%;
+  border: 2px solid #e2e8f0;
+}
+
+.image-text-side-media-radio-option .radio-icon.selected {
+  border-color: #3685C0;
+  background-color: #3685C0;
+}
+
+.image-text-side-media-radio-option .radio-icon.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.image-text-side-media-radio-option .radio-icon.unselected {
+  border-color: #e2e8f0;
+  background-color: white;
+}
+
+.image-text-side-media-radio-option .text-section {
+  background-color: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  gap: 4px;
+  margin-top: 4px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.image-text-side-media-radio-option .side-media {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-text-side-media-radio-option .side-media img,
+.image-text-side-media-radio-option .side-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.image-text-side-media-radio-option .text-section .option-text {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #333;
+  flex: 1;
+  text-align: left;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.4;
+}
+
+/* Single Choice Container layouts - Corporate Design */
+.single-choice-text-only-container {
+  margin-bottom: 16px;
+  margin-left: 0;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+}
+
+.single-choice-side-media-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+.single-choice-image-text-container {
+  display: grid;
+  grid-template-columns: repeat(4, 300px);
+  gap: 16px;
+  margin-bottom: 16px;
+  max-width: 100%;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  justify-content: center;
+}
+
+.single-choice-image-text-with-side-media-container {
+  display: grid;
+  grid-template-columns: repeat(2, 300px);
+  gap: 16px;
+  margin-bottom: 16px;
+  max-width: 432px;
+  margin: 0 auto 16px auto;
+  overflow: hidden;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  justify-content: center;
+}
+
+.single-choice-default-container {
+  margin-bottom: 16px;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* ===== VIEW ANSWER MODE STYLES ===== */
+
+/* View Answer Mode - Maintain exact same visual appearance */
+.view-mode .radio-option {
+  cursor: default;
+  opacity: 1;
+  pointer-events: none;
+  transition: none;
+}
+
+.view-mode .radio-option:hover {
+  transform: none;
+}
+
+.view-mode .radio-option.selected {
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.view-mode .radio-option.selected:hover {
+  transform: none;
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Ensure view answer mode maintains exact same layout and styling */
+.view-mode .single-choice-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  overflow: visible;
+}
+
+/* Maintain exact same text styling in view answer mode */
+.view-mode .text-only-radio-option {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 12px;
+  background-color: transparent;
+  min-height: auto;
+  transition: none;
+  width: 100%;
+  box-shadow: none;
+}
+
+.view-mode .text-only-radio-option.selected {
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.view-mode .text-only-radio-option .radio-text {
+  flex: 1;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.view-mode .text-only-radio-option .radio-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  background-color: white;
+  margin-left: 8px;
+  transition: none;
+  position: relative;
+}
+
+.view-mode .text-only-radio-option .radio-icon.selected {
+  border-color: #3685c0;
+  background-color: #3685c0;
+}
+
+.view-mode .text-only-radio-option .radio-icon.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.view-mode .text-only-radio-option .radio-icon.unselected {
+  border-color: #e2e8f0;
+  background-color: white;
+}
+
+/* Maintain exact same side media styling in view answer mode */
+.view-mode .side-media-radio-option {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 12px;
+  background-color: transparent;
+  min-height: auto;
+  transition: none;
+  width: 100%;
+  box-shadow: none;
+}
+
+.view-mode .side-media-radio-option.selected {
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.view-mode .side-media-radio-option .option-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 12px;
+}
+
+.view-mode .side-media-radio-option .side-media {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  overflow: visible;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-mode .side-media-radio-option .side-media img,
+.view-mode .side-media-radio-option .side-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.view-mode .side-media-radio-option .option-text {
+  flex: 1;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.view-mode .side-media-radio-option .radio-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  background-color: white;
+  margin-left: 8px;
+  transition: none;
+  position: relative;
+}
+
+.view-mode .side-media-radio-option .radio-icon.selected {
+  border-color: #3685C0;
+  background-color: #3685C0;
+}
+
+.view-mode .side-media-radio-option .radio-icon.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.view-mode .side-media-radio-option .radio-icon.unselected {
+  border-color: #e2e8f0;
+  background-color: white;
+}
+
+/* Maintain exact same image with text styling in view answer mode */
+.view-mode .image-text-radio-option {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border: 2px solid #e5e7eb;
+  background: white;
+  border-radius: 8px;
+  opacity: 1;
+  transition: none;
+  position: relative;
+  overflow: visible;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.view-mode .image-text-radio-option.selected {
+  border-color: #3685C0;
+  box-shadow: 0 4px 12px rgba(54, 133, 192, 0.25);
+}
+
+.view-mode .image-text-radio-option .image-section {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 160px;
+  background-color: #f8f9fa;
+  border-radius: 6px 6px 0 0;
+  overflow: visible;
+  border: none;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-mode .image-text-radio-option .image-section img,
+.view-mode .image-text-radio-option .image-section video {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 6px 6px 0 0;
+  padding: 8px;
+}
+
+.view-mode .image-text-radio-option .radio-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: none;
+  background-color: white;
+  border-radius: 50%;
+  border: 2px solid #e2e8f0;
+}
+
+.view-mode .image-text-radio-option .radio-icon.selected {
+  border-color: #3685C0;
+  background-color: #3685C0;
+}
+
+.view-mode .image-text-radio-option .radio-icon.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.view-mode .image-text-radio-option .radio-icon.unselected {
+  border-color: #e2e8f0;
+  background-color: white;
+}
+
+.view-mode .image-text-radio-option .text-section {
+  position: relative;
+  width: 100%;
+  height: auto;
+  background: transparent;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  margin-top: 8px;
+}
+
+.view-mode .image-text-radio-option .text-section .option-text {
+  font-size: 0.9rem;
+  text-align: center;
+  font-weight: 400;
+  color: #333;
+  display: block;
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.4;
+}
+
+/* Maintain exact same image with text and side media styling in view answer mode */
+.view-mode .image-text-side-media-radio-option {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  background-color: white;
+  transition: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  min-height: auto;
+  overflow: visible;
+}
+
+.view-mode .image-text-side-media-radio-option.selected {
+  border-color: #3685C0;
+  box-shadow: 0 4px 12px rgba(54, 133, 192, 0.25);
+}
+
+.view-mode .image-text-side-media-radio-option .image-section {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 160px;
+  background-color: #f8f9fa;
+  border-radius: 6px 6px 0 0;
+  overflow: visible;
+  border: none;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-mode .image-text-side-media-radio-option .image-section img,
+.view-mode .image-text-side-media-radio-option .image-section video {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 6px 6px 0 0;
+  padding: 8px;
+}
+
+.view-mode .image-text-side-media-radio-option .radio-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: none;
+  background-color: white;
+  border-radius: 50%;
+  border: 2px solid #e2e8f0;
+}
+
+.view-mode .image-text-side-media-radio-option .radio-icon.selected {
+  border-color: #3685C0;
+  background-color: #3685C0;
+}
+
+.view-mode .image-text-side-media-radio-option .radio-icon.selected::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background-color: white;
+  border-radius: 50%;
+}
+
+.view-mode .image-text-side-media-radio-option .radio-icon.unselected {
+  border-color: #e2e8f0;
+  background-color: white;
+}
+
+.view-mode .image-text-side-media-radio-option .text-section {
+  background-color: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.view-mode .image-text-side-media-radio-option .side-media {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  overflow: visible;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-mode .image-text-side-media-radio-option .side-media img,
+.view-mode .image-text-side-media-radio-option .side-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.view-mode .image-text-side-media-radio-option .text-section .option-text {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #333;
+  flex: 1;
+  text-align: left;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  line-height: 1.4;
+}
+
+/* Maintain exact same container layouts in view answer mode */
+.view-mode .single-choice-text-only-container {
+  margin-bottom: 16px;
+}
+
+.view-mode .single-choice-side-media-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.view-mode .single-choice-image-text-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 16px;
+  max-width: 100%;
+}
+
+.view-mode .single-choice-image-text-with-side-media-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 16px;
+  max-width: 600px;
+  margin: 0 auto 16px auto;
+  overflow: visible;
+}
+
+.view-mode .single-choice-default-container {
+  margin-bottom: 16px;
+}
+
+
+/* Text truncation for image-type questions */
+.truncate-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  display: block;
+}

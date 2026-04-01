@@ -1,0 +1,520 @@
+/* Tablet CSS - Optimized for tablet devices */
+
+/* Tablet-specific CSS custom properties */
+.device-tablet {
+  --font-size-xs: 0.6875rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-lg: 1.0625rem;
+  --font-size-xl: 1.1875rem;
+  --font-size-2xl: 1.375rem;
+  --font-size-3xl: 1.625rem;
+  --font-size-4xl: 1.875rem;
+  
+  /* Viewport Width (vw) Scaling for Tablet */
+  --font-size-vw-xs: 1.2vw;
+  --font-size-vw-sm: 1.3vw;
+  --font-size-vw-base: 1.5vw;
+  --font-size-vw-lg: 2vw;
+  
+  /* Relative Unit Scaling (em/rem) for Tablet */
+  --font-size-em-xs: 1.2em;
+  --font-size-em-sm: 1.25em;
+  --font-size-em-base: 1.3em;
+  --font-size-em-lg: 1.6em;
+  --font-size-em-xl: 1.7em;
+  --font-size-em-2xl: 2em;
+  
+  --spacing-xs: 0.1875rem;
+  --spacing-sm: 0.375rem;
+  --spacing-md: 0.875rem;
+  --spacing-lg: 1.25rem;
+  --spacing-xl: 1.75rem;
+  --spacing-2xl: 2.5rem;
+  
+  /* Percentage-Based Scaling for Tablet */
+  --width-full: 100%;
+  --width-sixty: 60%;
+  --width-seventy: 70%;
+  --width-eighty-five: 85%;
+  --width-ninety: 90%;
+  
+  --border-radius-sm: 0.1875rem;
+  --border-radius-md: 0.375rem;
+  --border-radius-lg: 0.625rem;
+  --border-radius-xl: 0.875rem;
+  --border-radius-2xl: 1.25rem;
+}
+
+/* Tablet-specific base styles */
+.device-tablet body {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+}
+
+.device-tablet h1 { font-size: var(--font-size-4xl); }
+.device-tablet h2 { font-size: var(--font-size-3xl); }
+.device-tablet h3 { font-size: var(--font-size-2xl); }
+.device-tablet h4 { font-size: var(--font-size-xl); }
+.device-tablet h5 { font-size: var(--font-size-lg); }
+.device-tablet h6 { font-size: var(--font-size-base); }
+
+/* Tablet button styles */
+.device-tablet button {
+  min-height: 48px;
+  min-width: 48px;
+  font-size: var(--font-size-base);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  touch-action: manipulation;
+}
+
+.device-tablet button:hover {
+  transform: translateY(-1px);
+}
+
+/* Tablet form elements */
+.device-tablet input,
+.device-tablet textarea,
+.device-tablet select {
+  font-size: var(--font-size-base);
+  padding: var(--spacing-sm) var(--spacing-md);
+  min-height: 48px;
+  border-radius: var(--border-radius-md);
+}
+
+/* Tablet container */
+.device-tablet .container {
+  padding: 0 var(--spacing-md);
+  max-width: 100%;
+}
+
+/* Tablet navigation */
+.device-tablet .header {
+  height: 55px;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.device-tablet .logo_container img {
+  height: 35px;
+}
+
+.device-tablet .assessment_info {
+  font-size: var(--font-size-base);
+  margin-right: 120px;
+  padding-left: var(--spacing-md);
+}
+
+.device-tablet .assessment_title {
+  font-size: var(--font-size-base);
+}
+
+.device-tablet .assessment_subtitle {
+  font-size: var(--font-size-lg);
+}
+
+/* Tablet card styles */
+.device-tablet .card-box {
+  height: 4.5rem;
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.device-tablet .info-boxes {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.device-tablet .info-box {
+  height: 70px;
+  padding: var(--spacing-md);
+  min-width: 180px;
+  border-radius: var(--border-radius-lg);
+  flex: 1;
+}
+
+.device-tablet .card-title {
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.device-tablet .card-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* Tablet image styles */
+.device-tablet .image-box {
+  margin-top: var(--spacing-lg);
+}
+
+.device-tablet .image-box img {
+  height: 20rem;
+  border-radius: var(--border-radius-lg);
+}
+
+/* Tablet language selection */
+.device-tablet .langPageLeftpanel {
+  width: 45%;
+  height: 300px;
+  margin: var(--spacing-md);
+  border-radius: var(--border-radius-xl);
+}
+
+.device-tablet .langPageRightpanel {
+  width: 45%;
+  height: 300px;
+  padding: var(--spacing-lg);
+}
+
+.device-tablet .dropDownBox {
+  width: 80%;
+  height: 60px;
+  top: auto;
+  left: auto;
+  border-radius: var(--border-radius-md);
+}
+
+/* Tablet-specific media queries */
+
+/* iPad Landscape */
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (orientation: landscape) {
+  .device-tablet .container {
+    padding: 0 var(--spacing-lg);
+    max-width: 665px;
+  }
+  
+  .device-tablet .header {
+    padding: var(--spacing-sm) var(--spacing-xl);
+  }
+  
+  .device-tablet .logo_container img {
+    height: 40px;
+  }
+  
+  .device-tablet .assessment_info {
+    margin-right: 140px;
+  }
+  
+  .device-tablet .card-box {
+    height: 5rem;
+    padding: var(--spacing-lg);
+  }
+  
+  .device-tablet .info-box {
+    height: 80px;
+    padding: var(--spacing-lg);
+    min-width: 200px;
+  }
+  
+  /* iPad Landscape Specific Adjustments */
+  .device-tablet .continue_btn.modulecontinue_clkbtn {
+    font-size: 14px;
+  }
+  
+  .device-tablet .wrapper {
+    width: 665px;
+  }
+  
+  /* iPad Landscape Scaling Adjustments */
+  .device-tablet .question-title {
+    font-size: var(--font-size-vw-lg, 2vw);
+  }
+  
+  .device-tablet .question-text {
+    font-size: var(--font-size-vw-sm, 1.3vw);
+  }
+  
+  .device-tablet .option-text {
+    font-size: var(--font-size-vw-base, 1.5vw);
+  }
+  
+  .device-tablet .assessment_info {
+    font-size: var(--font-size-vw-base, 1.5vw);
+  }
+}
+
+/* iPad Portrait */
+@media only screen and (min-device-width: 768px) and (max-device-width: 1024px) and (orientation: portrait) {
+  .device-tablet .container {
+    padding: 0 var(--spacing-lg);
+    max-width: 665px;
+  }
+  
+  .device-tablet .header {
+    padding: var(--spacing-sm) var(--spacing-xl);
+  }
+  
+  .device-tablet .logo_container img {
+    height: 40px;
+  }
+  
+  .device-tablet .assessment_info {
+    margin-right: 140px;
+  }
+  
+  .device-tablet .card-box {
+    height: 5rem;
+    padding: var(--spacing-lg);
+  }
+  
+  .device-tablet .info-box {
+    height: 80px;
+    padding: var(--spacing-lg);
+    min-width: 200px;
+  }
+  
+  /* iPad Portrait Specific Adjustments */
+  .device-tablet .title1-h1 {
+    font-size: 1.6em;
+  }
+  
+  .device-tablet .wrapper {
+    width: 665px;
+  }
+  
+  /* iPad Portrait Scaling Adjustments */
+  .device-tablet .question-title {
+    font-size: var(--font-size-vw-lg, 2vw);
+  }
+  
+  .device-tablet .question-text {
+    font-size: var(--font-size-vw-sm, 1.3vw);
+  }
+  
+  .device-tablet .option-text {
+    font-size: var(--font-size-vw-base, 1.5vw);
+  }
+  
+  .device-tablet .assessment_info {
+    font-size: var(--font-size-vw-base, 1.5vw);
+  }
+}
+
+/* Large Tablet Screens (1024px - 1366px) */
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .device-tablet .container {
+    max-width: 960px;
+  }
+  
+  .device-tablet .header {
+    padding: var(--spacing-md) var(--spacing-2xl);
+  }
+  
+  .device-tablet .logo_container img {
+    height: 45px;
+  }
+  
+  .device-tablet .assessment_info {
+    margin-right: 160px;
+  }
+  
+  .device-tablet .card-box {
+    height: 5.5rem;
+  }
+  
+  .device-tablet .info-box {
+    height: 90px;
+    min-width: 220px;
+  }
+}
+
+/* Tablet orientation-specific styles */
+.device-tablet.orientation-portrait .langPageLeftpanel {
+  width: 100%;
+  height: 250px;
+  margin-bottom: var(--spacing-md);
+}
+
+.device-tablet.orientation-portrait .langPageRightpanel {
+  width: 100%;
+  height: auto;
+  padding: var(--spacing-md);
+}
+
+.device-tablet.orientation-landscape .langPageLeftpanel {
+  height: 280px;
+}
+
+.device-tablet.orientation-landscape .langPageRightpanel {
+  height: 280px;
+}
+
+/* Tablet touch interactions */
+.device-tablet * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.device-tablet input,
+.device-tablet textarea {
+  -webkit-user-select: text;
+  -khtml-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Tablet scrollbar styles */
+.device-tablet ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.device-tablet ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.device-tablet ::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.device-tablet ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Tablet focus styles */
+.device-tablet button:focus,
+.device-tablet input:focus,
+.device-tablet textarea:focus,
+.device-tablet select:focus {
+  /* outline: 2px solid var(--primary-color);
+  outline-offset: 2px; */
+}
+
+/* Tablet loading states */
+.device-tablet .loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.device-tablet .loading::after {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-color);
+  border-top: 2px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Tablet error states */
+.device-tablet .error {
+  padding: var(--spacing-lg);
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--border-radius-md);
+  color: @3685c0;
+  text-align: center;
+  font-size: var(--font-size-base);
+}
+
+/* Tablet success states */
+.device-tablet .success {
+  padding: var(--spacing-lg);
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--border-radius-md);
+  color: #16a34a;
+  text-align: center;
+  font-size: var(--font-size-base);
+}
+
+/* Tablet grid layouts */
+.device-tablet .grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.device-tablet .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
+
+.device-tablet .grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+}
+
+/* Tablet responsive grid adjustments */
+@media (max-width: 900px) {
+  .device-tablet .grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .device-tablet .grid-3,
+  .device-tablet .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet modal styles */
+.device-tablet .modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+}
+
+.device-tablet .modal-content {
+  background-color: var(--background-color);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  max-width: 90%;
+  max-height: 90%;
+  overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+}
+
+/* Tablet tooltip styles */
+.device-tablet .tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.device-tablet .tooltip .tooltiptext {
+  visibility: hidden;
+  width: 200px;
+  background-color: var(--text-primary);
+  color: var(--background-color);
+  text-align: center;
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-sm);
+  position: absolute;
+  z-index: var(--z-tooltip);
+  bottom: 125%;
+  left: 50%;
+  margin-left: -100px;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  font-size: var(--font-size-sm);
+}
+
+.device-tablet .tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}

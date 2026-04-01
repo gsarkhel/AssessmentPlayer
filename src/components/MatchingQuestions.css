@@ -1,0 +1,915 @@
+/* Matching Questions CSS - Corporate Design */
+
+/* Base Matching Container Styles */
+.matching-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-color: transparent;
+}
+
+/* Ensure all matching containers stay within wrapper */
+.question-layout .matching-container,
+.question-layout-matching .matching-container {
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background-color: transparent;
+}
+
+/* Ensure columns container stays within wrapper bounds */
+.question-layout .matching-columns-container,
+.question-layout-matching .matching-columns-container {
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  flex-shrink: 1 !important;
+  background-color: transparent;
+}
+
+/* Ensure drop areas don't overflow */
+.question-layout .matching-drop-area,
+.question-layout-matching .matching-drop-area {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  flex-shrink: 1 !important;
+  background-color: transparent;
+}
+
+.matching-columns-container {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 100px !important;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background-color: transparent;
+}
+
+.matching-drop-area {
+  visibility: visible !important;
+  opacity: 1 !important;
+  border: 1px solid #e9ecef !important;
+  background: transparent !important;
+  height: 350px !important;
+  min-height: 350px !important;
+  max-height: 350px !important;
+  padding: 10px;
+  border-radius: 6px;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Draggable Item Styles - Corporate Design */
+.matching-draggable-item {
+  background: transparent;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  cursor: grab;
+  transition: all 0.2s ease;
+  box-shadow: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Base matching item content styles for all devices */
+.matching-item-content {
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Items in drop areas should fit without scrolling */
+.matching-drop-area .matching-draggable-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: auto !important;
+  height: auto !important;
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Ensure drop area content fits without scroll */
+.matching-drop-area > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Adjust text content to fit */
+.matching-drop-area .matching-item-content {
+  font-size: 1rem !important;
+
+  line-height: 1.3 !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.matching-draggable-item:hover {
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  /* transform: translateY(-1px); */
+}
+
+.matching-draggable-item:active {
+  cursor: grabbing;
+}
+
+.matching-draggable-item.dragging {
+  background-color: #e3f2fd;
+  border-color: #2196f3;
+  box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+  /* transform: rotate(1deg); */
+}
+
+/* Drag Handle */
+.matching-drag-handle {
+  color: #666;
+  cursor: grab;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.matching-drag-handle:hover {
+  background-color: #f0f0f0;
+}
+
+.matching-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Column Headers */
+.matching-column-header {
+  font-family: "ROBOTO_B";
+  font-size: 16px;
+  color: #333;
+  text-align: center;
+  margin-bottom: 12px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+  height: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* ===== TYPE 1: TEXT ONLY OPTIONS ===== */
+.matching-type-text-only {
+  height: 100%;
+  overflow: hidden;
+}
+
+.matching-type-text-only .matching-draggable-item {
+  justify-content: flex-start;
+  text-align: left;
+  margin-bottom: 6px;
+  min-height: 40px;
+}
+
+.matching-type-text-only .matching-item-content {
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Text-only specific container adjustments */
+.matching-type-text-only .matching-container {
+  height: calc(100vh - 200px);
+  max-height: 600px;
+  overflow: hidden;
+}
+
+.matching-type-text-only .matching-columns-container {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.matching-type-text-only .matching-drop-area {
+  height: 400px !important;
+  min-height: 400px !important;
+  max-height: 400px !important;
+  flex: 1;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Text-only drop area items should fit perfectly */
+.matching-type-text-only .matching-drop-area .matching-draggable-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 35px !important;
+  height: auto !important;
+  margin-bottom: 4px;
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+/* Ensure text-only drop areas have proper spacing */
+.matching-type-text-only .matching-drop-area > div {
+  gap: 4px;
+  padding: 8px;
+}
+
+/* Override Tailwind classes for text-only matching */
+.matching-type-text-only {
+  /* Force horizontal layout regardless of Tailwind responsive classes */
+  flex-direction: row !important;
+  gap: 20px !important;
+}
+
+/* Ensure text-only matching overrides all responsive Tailwind classes */
+.matching-type-text-only.ipad-pro\:flex-row,
+.matching-type-text-only.ipad-pro-portrait\:flex-col,
+.matching-type-text-only.iphone14pm\:flex-col,
+.matching-type-text-only.iphone14pm-land\:flex-row {
+  flex-direction: row !important;
+  gap: 20px !important;
+}
+
+/* Override any question-layout-matching classes for text-only */
+.question-layout-matching .matching-type-text-only {
+  flex-direction: row !important;
+  gap: 20px !important;
+}
+
+/* Ensure the container maintains proper layout */
+.question-layout.question-layout-matching .matching-type-text-only {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 20px !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+}
+
+/* Text-only questions: options panel should take full width */
+.question-layout.question-layout-matching .matching-type-text-only .options-panel {
+  max-width: 100% !important;
+  width: 100% !important;
+  flex: 1 !important;
+}
+
+/* Ensure the matching container itself also takes full width */
+.question-layout.question-layout-matching .matching-type-text-only .matching-container {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Override inline styles for text-only unassigned container */
+.matching-type-text-only [data-rbd-droppable-id="unassigned"] {
+  /* max-width: 100% !important; */
+  width: 100% !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+/* Reduce max-width for text-only matching with side image in view answer mode */
+.view-answer-mode .matching-type-text-only [data-rbd-droppable-id="unassigned"] {
+  max-width: 60% !important;
+  width: 60% !important;
+  flex: 0 0 60% !important;
+}
+
+/* Ensure text-only options panel takes more space */
+.matching-type-text-only .matching-container > div > div:first-child {
+  max-width: 100% !important;
+  width: 100% !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+/* ===== TYPE 2: TEXT WITH SIDE IMAGE ===== */
+.matching-type-text-with-side-image .matching-draggable-item {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* Override inline styles for text with side image unassigned container */
+.matching-type-text-with-side-image [data-rbd-droppable-id="unassigned"] {
+  width: 100% !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+/* Ensure columns container doesn't overlap with side image */
+.matching-type-text-with-side-image .matching-columns-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  flex-shrink: 1 !important;
+  box-sizing: border-box !important;
+}
+
+/* Constrain individual drop areas to prevent overflow */
+.matching-type-text-with-side-image .matching-drop-area {
+  max-width: 48% !important;
+  min-width: 160px !important;
+  flex: 1 1 200px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.matching-type-text-with-side-image .matching-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.matching-type-text-with-side-image .matching-item-text {
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.matching-type-text-with-side-image .matching-item-side-image {
+  width: var(--option-media-size, 40px);
+  height: var(--option-media-size, 40px);
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #e0e0e0;
+}
+
+/* ===== TYPE 3: IMAGE WITH TEXT ===== */
+.matching-type-image-with-text {
+  /* Force horizontal layout for image with text questions */
+  flex-direction: row !important;
+  gap: 20px !important;
+}
+
+/* Override inline styles for image with text unassigned container */
+.matching-type-image-with-text [data-rbd-droppable-id="unassigned"] {
+  width: 100% !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+}
+
+.matching-type-image-with-text .matching-draggable-item {
+  width: 200px !important;
+  height: 173px !important;
+  border: 1px solid #707070 !important;
+  background: #FFFFFF 0% 0% no-repeat padding-box !important;
+  border-radius: 15px !important;
+  opacity: 1 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 8px !important;
+}
+
+.matching-type-image-with-text .matching-item-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.matching-type-image-with-text .matching-item-image {
+  width: 100%;
+  height: 120px;
+  border-radius: 15px 15px 0 0;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: none;
+  overflow: hidden;
+  display: block;
+}
+
+.matching-type-image-with-text .matching-item-image img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.matching-type-image-with-text .matching-item-text {
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  text-align: center;
+  width: 100%;
+  background: #FFFFFF;
+  padding: 12px 8px;
+  border-radius: 0 0 15px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 53px;
+}
+
+/* Drag handle positioned on image */
+.matching-type-image-with-text .matching-drag-handle {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 4px;
+  padding: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Image with text specific container adjustments */
+.matching-type-image-with-text .matching-container {
+  height: calc(100vh - 200px);
+  max-height: 600px;
+  overflow: hidden;
+}
+
+.matching-type-image-with-text .matching-columns-container {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.matching-type-image-with-text .matching-drop-area {
+  height: 400px !important;
+  min-height: 400px !important;
+  max-height: 400px !important;
+  flex: 1;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Image with text items in drop areas should fit without scrolling */
+.matching-type-image-with-text .matching-drop-area .matching-draggable-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: 80px !important;
+  margin-bottom: 8px;
+  padding: 8px;
+  flex-direction: row !important;
+  gap: 12px;
+}
+
+.matching-type-image-with-text .matching-drop-area .matching-item-content {
+  flex-direction: row !important;
+  gap: 12px;
+  width: 100%;
+  height: auto;
+  font-family: "ROBOTO_M";
+  font-size: 13px;
+  color: #333;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.matching-type-image-with-text .matching-drop-area .matching-item-image {
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.matching-type-image-with-text .matching-drop-area .matching-item-text {
+  flex: 1;
+  min-height: auto !important;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* Ensure drop area content fits without scroll for image with text */
+.matching-type-image-with-text .matching-drop-area > div {
+  gap: 8px;
+  padding: 8px;
+}
+
+/* Custom scrollbar for all drop areas */
+.matching-drop-area::-webkit-scrollbar {
+  width: 8px;
+}
+
+.matching-drop-area::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.matching-drop-area::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.matching-drop-area::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Custom scrollbar for image with text drop areas */
+.matching-type-image-with-text .matching-drop-area::-webkit-scrollbar {
+  width: 8px;
+}
+
+.matching-type-image-with-text .matching-drop-area::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.matching-type-image-with-text .matching-drop-area::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.matching-type-image-with-text .matching-drop-area::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+
+/* ===== VIEW ANSWER MODE ===== */
+.view-answer-mode .matching-draggable-item {
+  cursor: default;
+  opacity: 1; /* Keep full opacity to maintain exact visual appearance */
+  pointer-events: none; /* Disable interactions */
+}
+
+.view-answer-mode .matching-draggable-item:hover {
+  transform: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.view-answer-mode .matching-drag-handle {
+  cursor: default;
+  opacity: 0.6; /* Slightly reduce opacity to indicate non-interactive state */
+}
+
+.view-answer-mode .matching-drag-handle:hover {
+  background-color: transparent;
+}
+
+/* Ensure view answer mode maintains exact same layout and styling */
+.view-answer-mode .matching-container {
+  /* Maintain exact same layout as interactive mode */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.view-answer-mode .matching-columns-container {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-height: 100px !important;
+  gap: 20px;
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.view-answer-mode .matching-drop-area {
+  visibility: visible !important;
+  opacity: 1 !important;
+  border: 2px dashed #707070 !important;
+  background: #FFFFFF 0% 0% no-repeat padding-box !important;
+  height: 400px !important;
+  min-height: 400px !important;
+  max-height: 400px !important;
+  padding: 12px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Ensure view answer mode maintains exact same item styling */
+.view-answer-mode .matching-draggable-item {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 8px;
+  transition: none; /* Disable transitions in view mode */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Maintain exact same content styling in view answer mode */
+.view-answer-mode .matching-item-content {
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Maintain exact same column header styling in view answer mode */
+.view-answer-mode .matching-column-header {
+  font-family: "ROBOTO_B";
+  font-size: 16px;
+  color: #333;
+  text-align: center;
+  margin-bottom: 12px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+  height: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* Ensure view answer mode maintains exact same type-specific styling */
+.view-answer-mode.matching-type-text-only .matching-draggable-item {
+  justify-content: flex-start;
+  text-align: left;
+  margin-bottom: 6px;
+  min-height: 40px;
+}
+
+.view-answer-mode.matching-type-text-with-side-image .matching-draggable-item {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.view-answer-mode.matching-type-text-with-side-image .matching-item-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.view-answer-mode.matching-type-text-with-side-image .matching-item-side-image {
+  width: var(--option-media-size, 40px);
+  height: var(--option-media-size, 40px);
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #e0e0e0;
+}
+
+.view-answer-mode.matching-type-image-with-text .matching-draggable-item {
+  width: 200px !important;
+  height: 173px !important;
+  border: 1px solid #707070 !important;
+  background: #FFFFFF 0% 0% no-repeat padding-box !important;
+  border-radius: 15px !important;
+  opacity: 1 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 8px !important;
+}
+
+.view-answer-mode.matching-type-image-with-text .matching-item-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.view-answer-mode.matching-type-image-with-text .matching-item-image {
+  width: 100%;
+  height: 120px;
+  border-radius: 15px 15px 0 0;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: none;
+  overflow: hidden;
+  display: block;
+}
+
+.view-answer-mode.matching-type-image-with-text .matching-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.view-answer-mode.matching-type-image-with-text .matching-item-text {
+  font-family: "ROBOTO_M";
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  text-align: center;
+  width: 100%;
+  background: #FFFFFF;
+  padding: 12px 8px;
+  border-radius: 0 0 15px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 53px;
+}
+
+
+/* ===== CORRECT/INCORRECT INDICATORS ===== */
+.matching-draggable-item.correct {
+  background: #d4edda;
+  border-color: #c3e6cb;
+}
+
+.matching-draggable-item.incorrect {
+  background: #f8d7da;
+  border-color: #f5c6cb;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes matchingItemDrop {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.matching-draggable-item {
+  animation: matchingItemDrop 0.3s ease-out;
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .matching-container {
+    break-inside: avoid;
+  }
+  
+  .matching-draggable-item {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+  
+  .matching-drag-handle {
+    display: none;
+  }
+}
+

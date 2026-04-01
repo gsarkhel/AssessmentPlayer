@@ -1,0 +1,240 @@
+/* App.css - Fixed Layout Only */
+
+/* ===== ROOT STYLES ===== */
+
+  #root {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+/* ===== APP WRAPPER SCALING ===== */
+.app-Wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: fit-content;
+  height: fit-content;
+  min-width: 0;
+  min-height: 0;
+  will-change: transform;
+  transform-origin: top left;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* ===== BUTTON STYLES ===== */
+button {
+  /* border-radius: 10px;
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s;
+  padding: 10px 16px;
+  min-width: 80px !important;
+  height: 49px;
+  color: #ffffff;
+  background: #3685c0 !important;
+  font-family: "ROBOTO_R"; */
+}
+
+button:hover {
+  /* background: #2a6b9e !important;
+  box-shadow: 0 6px 16px rgba(54, 133, 192, 0.4); */
+}
+
+button:disabled {
+  /* background: #6c757d !important;
+  color: #adb5bd;
+  pointer-events: none;
+  box-shadow: none; */
+}
+
+/* ===== PLAYER WRAPPER ===== */
+.player_wrapper {
+  box-sizing: border-box;
+  width: calc(100% - 48px);
+  margin: 24px;
+  padding: 20px 32px;
+  background: #ffffff;
+  font-family: "ROBOTO_M";
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border: 1px solid #f0f0f0;
+  max-height: calc(100vh - 80px);
+}
+
+.player_wrapper.question_wrapper {
+  width: 100%;
+  overflow-y: auto;
+}
+
+.view-answer-mode .player_wrapper {
+  max-height: none;
+  height: auto;
+}
+
+/* ===== HEADER ===== */
+.header {
+  width: 100%;
+  /* max-width: 1829px; */
+  margin: 0 auto;
+  border-top: 1.5px solid #d70010;
+  background: #f4f4f3;
+  display: flex;
+  align-items: center;
+  /* padding: 12px 24px; */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  /* height: 60px; */
+  position: relative;
+}
+
+.logo_container img {
+  height: 40px;
+}
+
+.assessment_info {
+  flex: 1;
+  padding-left: 16px;
+  color: #555;
+  font-family: "ROBOTO_M";
+  line-height: 1.4;
+}
+
+.header.has-right-slot .assessment_info {
+  margin-right: 160px;
+}
+
+.page_counter_warpper {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.desktop-counter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.counter-label {
+  font-size: 11px;
+  color: #666;
+}
+
+.counter-value {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ===== QUESTION ===== */
+.questionMain {
+  word-break: break-word;
+  max-width: 100%;
+}
+
+/* ===== START PAGE ===== */
+.startPageWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  background: white;
+  border-radius: 12px;
+}
+
+.startPageContentWrapper {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+}
+
+.startPageMediaFrame {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+}
+
+.introMedia {
+  height: 500px;
+  overflow: hidden;
+  border-radius: 16px;
+  width: 100%;
+}
+
+/* ===== CARDS ===== */
+.card-container {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.card-box {
+  flex: 1;
+  min-width: 120px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.card-title {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+}
+
+/* ===== FORM ===== */
+.label {
+  font-family: "ROBOTO_B";
+  font-size: 1rem;
+}
+
+.select {
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.select:focus {
+  border-color: #3685c0;
+}
+
+/* ===== NEXT BUTTON ===== */
+.next {
+  width: 101px;
+  height: 49px;
+  background: #3685c0 !important;
+  border-radius: 5px;
+  color: white;
+}
+
+/* ===== ACCESSIBILITY ===== */
+button:focus-visible,
+.select:focus-visible {
+  outline: 2px solid #3685c0;
+  outline-offset: 2px;
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .player_wrapper {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+  .next {
+    display: none;
+  }
+}

@@ -1,0 +1,433 @@
+/* Scaling Utilities - Comprehensive responsive scaling system */
+
+/* Viewport Width (vw) Scaling Classes */
+.font-size-vw-xs { font-size: var(--font-size-vw-xs, 1.2vw) !important; }
+.font-size-vw-sm { font-size: var(--font-size-vw-sm, 1.3vw) !important; }
+.font-size-vw-base { font-size: var(--font-size-vw-base, 1.5vw) !important; }
+.font-size-vw-lg { font-size: var(--font-size-vw-lg, 2vw) !important; }
+
+/* Relative Unit Scaling (em/rem) Classes */
+.font-size-em-xs { font-size: var(--font-size-em-xs, 1.2em) !important; }
+.font-size-em-sm { font-size: var(--font-size-em-sm, 1.25em) !important; }
+.font-size-em-base { font-size: var(--font-size-em-base, 1.3em) !important; }
+.font-size-em-lg { font-size: var(--font-size-em-lg, 1.6em) !important; }
+.font-size-em-xl { font-size: var(--font-size-em-xl, 1.7em) !important; }
+.font-size-em-2xl { font-size: var(--font-size-em-2xl, 2em) !important; }
+
+/* Percentage-Based Scaling Classes */
+.width-full { width: var(--width-full, 100%) !important; }
+.width-sixty { width: var(--width-sixty, 60%) !important; }
+.width-seventy { width: var(--width-seventy, 70%) !important; }
+.width-eighty-five { width: var(--width-eighty-five, 85%) !important; }
+.width-ninety { width: var(--width-ninety, 90%) !important; }
+
+/* Text Scaling for Different Content Types
+   Use rem-based sizes so browser zoom behaves as expected and text
+   stays comfortably large regardless of window size. */
+.question-title-text { font-size: var(--font-size-lg, 1.75rem); }
+.question-body-text { font-size: var(--font-size-base, 1.125rem); }
+.question-caption-text { font-size: var(--font-size-xs, 0.95rem); }
+.option-text { font-size: var(--font-size-base, 1.125rem); }
+.button-text { font-size: var(--font-size-sm, 1rem); }
+.header-text { font-size: var(--font-size-base, 1.125rem); }
+.navigation-text { font-size: var(--font-size-sm, 1rem); }
+
+/* Responsive Container Scaling */
+.container-full { width: var(--width-full, 100%); }
+.container-main { width: var(--width-ninety, 90%); }
+.container-sidebar { width: var(--width-sixty, 60%); }
+.container-content { width: var(--width-eighty-five, 85%); }
+
+/* Responsive Grid System (as described in document) */
+.grid-container {
+  display: grid;
+  gap: var(--grid-gap, 1rem);
+  width: 100%;
+}
+
+/* Base grid columns */
+.col-md-3 {
+  width: 25%;
+  float: left;
+}
+
+.col-md-6 {
+  width: 50%;
+  float: left;
+}
+
+/* Responsive grid adaptations */
+@media screen and (max-width: 850px) and (min-width: 700px) {
+  .col-md-3 {
+    width: 24% !important;
+  }
+}
+
+@media screen and (max-width: 380px) and (min-width: 300px) {
+  .col-md-3 {
+    width: 50% !important;
+  }
+}
+
+/* Content area scaling */
+@media (max-width: 1000px) {
+  .col-md-6 {
+    width: 60%;
+    margin: auto;
+  }
+}
+
+/* Layout Containers (as described in document) */
+.wrapper {
+  width: 100%;
+  /* max-width: 1829px; */
+  margin: 0 auto;
+}
+
+.contentAreaFrame {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.leftcontain {
+  float: left;
+  width: 70%;
+  display: inline-flex;
+}
+
+.rightcontain {
+  float: left;
+  width: 30%;
+  display: inline-flex;
+}
+
+/* Media Query Responsive Scaling */
+@media (max-width: 768px) {
+  .font-size-vw-xs { font-size: 1.2vw !important; }
+  .font-size-vw-sm { font-size: 1.3vw !important; }
+  .font-size-vw-base { font-size: 1.5vw !important; }
+  .font-size-vw-lg { font-size: 2vw !important; }
+  
+  .width-sixty { width: 70% !important; }
+  .width-seventy { width: 80% !important; }
+  .width-eighty-five { width: 90% !important; }
+  .width-ninety { width: 95% !important; }
+}
+
+@media (max-width: 480px) {
+  .font-size-vw-xs { font-size: 1.2vw !important; }
+  .font-size-vw-sm { font-size: 1.3vw !important; }
+  .font-size-vw-base { font-size: 1.5vw !important; }
+  .font-size-vw-lg { font-size: 2vw !important; }
+  
+  .width-sixty { width: 80% !important; }
+  .width-seventy { width: 85% !important; }
+  .width-eighty-five { width: 95% !important; }
+  .width-ninety { width: 98% !important; }
+}
+
+/* High DPI Display Scaling */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .font-size-vw-xs { font-size: calc(var(--font-size-vw-xs, 1.2vw) * 0.9); }
+  .font-size-vw-sm { font-size: calc(var(--font-size-vw-sm, 1.3vw) * 0.9); }
+  .font-size-vw-base { font-size: calc(var(--font-size-vw-base, 1.5vw) * 0.9); }
+  .font-size-vw-lg { font-size: calc(var(--font-size-vw-lg, 2vw) * 0.9); }
+}
+
+/* Landscape Orientation Scaling */
+@media (orientation: landscape) and (max-height: 600px) {
+  .font-size-vw-xs { font-size: 1.1vw !important; }
+  .font-size-vw-sm { font-size: 1.2vw !important; }
+  .font-size-vw-base { font-size: 1.4vw !important; }
+  .font-size-vw-lg { font-size: 1.8vw !important; }
+}
+
+/* Print Scaling */
+@media print {
+  .font-size-vw-xs { font-size: 12pt !important; }
+  .font-size-vw-sm { font-size: 14pt !important; }
+  .font-size-vw-base { font-size: 16pt !important; }
+  .font-size-vw-lg { font-size: 18pt !important; }
+
+  .width-sixty { width: 60% !important; }
+  .width-seventy { width: 70% !important; }
+  .width-eighty-five { width: 85% !important; }
+  .width-ninety { width: 90% !important; }
+}
+
+/* Fine-Grained Breakpoints for Grid Systems (as described in document) */
+
+/* Precise width ranges for grid systems */
+@media screen and (max-width: 1411px) and (min-width: 850px) {
+  .col-md-3 {
+    width: 14% !important;
+    margin-right: 3%;
+  }
+  
+  /* Additional responsive adjustments for this range */
+  .font-size-vw-xs { font-size: 1.1vw !important; }
+  .font-size-vw-sm { font-size: 1.2vw !important; }
+  .font-size-vw-base { font-size: 1.4vw !important; }
+  .font-size-vw-lg { font-size: 1.8vw !important; }
+  
+  .width-sixty { width: 65% !important; }
+  .width-seventy { width: 75% !important; }
+  .width-eighty-five { width: 88% !important; }
+  .width-ninety { width: 92% !important; }
+}
+
+@media screen and (max-width: 850px) and (min-width: 700px) {
+  .col-md-3 {
+    width: 24% !important;
+  }
+  
+  /* Additional responsive adjustments for this range */
+  .font-size-vw-xs { font-size: 1.2vw !important; }
+  .font-size-vw-sm { font-size: 1.3vw !important; }
+  .font-size-vw-base { font-size: 1.5vw !important; }
+  .font-size-vw-lg { font-size: 2vw !important; }
+  
+  .width-sixty { width: 70% !important; }
+  .width-seventy { width: 80% !important; }
+  .width-eighty-five { width: 90% !important; }
+  .width-ninety { width: 95% !important; }
+}
+
+/* Continues down to 300px */
+@media screen and (max-width: 380px) and (min-width: 300px) {
+  .col-md-3 {
+    width: 50% !important;
+  }
+  
+  /* Additional responsive adjustments for this range */
+  .font-size-vw-xs { font-size: 1.2vw !important; }
+  .font-size-vw-sm { font-size: 1.3vw !important; }
+  .font-size-vw-base { font-size: 1.5vw !important; }
+  .font-size-vw-lg { font-size: 2vw !important; }
+  
+  .width-sixty { width: 80% !important; }
+  .width-seventy { width: 85% !important; }
+  .width-eighty-five { width: 95% !important; }
+  .width-ninety { width: 98% !important; }
+}
+
+/* Additional fine-grained breakpoints for comprehensive coverage */
+
+/* Large Desktop to Medium Desktop */
+@media screen and (max-width: 1829px) and (min-width: 1024px) {
+  .col-md-3 {
+    width: 18% !important;
+    margin-right: 2.5%;
+  }
+}
+
+/* Medium Desktop to Small Desktop */
+@media screen and (max-width: 1023px) and (min-width: 900px) {
+  .col-md-3 {
+    width: 22% !important;
+    margin-right: 2%;
+  }
+}
+
+/* Small Desktop to Large Tablet */
+@media screen and (max-width: 899px) and (min-width: 768px) {
+  .col-md-3 {
+    width: 28% !important;
+    margin-right: 2%;
+  }
+}
+
+/* Large Tablet to Medium Tablet */
+@media screen and (max-width: 767px) and (min-width: 600px) {
+  .col-md-3 {
+    width: 32% !important;
+    margin-right: 2%;
+  }
+}
+
+/* Medium Tablet to Small Tablet */
+@media screen and (max-width: 599px) and (min-width: 480px) {
+  .col-md-3 {
+    width: 40% !important;
+    margin-right: 2%;
+  }
+}
+
+/* Small Tablet to Large Mobile */
+@media screen and (max-width: 479px) and (min-width: 400px) {
+  .col-md-3 {
+    width: 45% !important;
+    margin-right: 2%;
+  }
+}
+
+/* Large Mobile to Medium Mobile */
+@media screen and (max-width: 399px) and (min-width: 350px) {
+  .col-md-3 {
+    width: 48% !important;
+    margin-right: 2%;
+  }
+}
+
+/* Medium Mobile to Small Mobile */
+@media screen and (max-width: 349px) and (min-width: 320px) {
+  .col-md-3 {
+    width: 50% !important;
+    margin-right: 2%;
+  }
+}
+
+/* Small Mobile to Extra Small Mobile */
+@media screen and (max-width: 319px) and (min-width: 280px) {
+  .col-md-3 {
+    width: 100% !important;
+    margin-right: 0;
+  }
+}
+
+/* Video Player Responsiveness (as described in document) */
+#vidPlayer {
+  width: 100%;
+  max-width: 800px;
+}
+
+@media screen and (max-width: 1024px) {
+  #vidPlayer {
+    width: 650px;
+  }
+  
+  .mejs-overlay-play {
+    width: 700px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .introVideo {
+    width: 85%;
+  }
+  
+  #custom-seekbar {
+    width: 69%;
+  }
+}
+
+/* Image Responsiveness (as described in document) */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.summary_bg img, .obj_bg img {
+  width: 40%;
+}
+
+@media (max-width: 767px) {
+  .mobile_hdr_none img {
+    width: 30px;
+  }
+}
+
+/* Typography Scaling (as described in document) */
+.title1-h1 {
+  font-size: 1.8em;
+  font-weight: normal;
+}
+
+.title1-h3 {
+  font-size: 1.25em;
+  font-weight: normal;
+}
+
+@media (max-width: 767px) {
+  .pgNum {
+    font-size: .8em;
+  }
+  
+  .module_index_header .title h1 {
+    font-size: 1em !important;
+  }
+}
+
+/* Interactive Elements (as described in document) */
+.option_button {
+  padding: 6px 3px 9px !important;
+  width: 41% !important;
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .sub_menu_arw {
+    display: none !important;
+  }
+  
+  .up_arrow {
+    display: none !important;
+  }
+}
+
+/* Touch-friendly spacing for mobile */
+.device-mobile .touch-friendly {
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .mobile-nav,
+  .mobile-bottom-sheet,
+  .mobile-pull-to-refresh-indicator {
+    border: 2px solid var(--text-primary);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .loading::after {
+    animation: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color: #1a1a1a;
+    --surface-color: #2d2d2d;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #999999;
+    --border-color: #404040;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-color: #000000;
+    --secondary-color: #000000;
+    --text-primary: #000000;
+    --text-secondary: #000000;
+    --border-color: #000000;
+    --background-color: #ffffff;
+    --surface-color: #ffffff;
+  }
+  
+  button {
+    border: 2px solid var(--text-primary);
+  }
+  
+  input, textarea, select {
+    border: 2px solid var(--text-primary);
+  }
+}

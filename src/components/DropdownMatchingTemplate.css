@@ -1,0 +1,800 @@
+/* Dropdown Matching Template - Two Column Design */
+
+.dropdown-matching-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  /* background-color: white; */
+  font-family: 'ROBOTO_R', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+}
+
+.dropdown-matching-container.text-mode {
+  max-width: 100%;
+}
+
+/* Specific handling for when there's a side image in the question layout */
+.question-layout:has(.media-panel) .dropdown-matching-container {
+  max-width: calc(100% - 24px); /* Account for media panel */
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+}
+
+.question-layout:has(.media-panel) .dropdown-matching-grid {
+  max-width: 100%;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+}
+
+.question-layout:has(.media-panel) .dropdown-matching-container:not(.text-mode) .dropdown-matching-grid {
+  grid-template-columns: repeat(2, minmax(350px, 1fr)); /* Smaller minimum width when side image is present */
+  max-width: 100%;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+}
+
+
+/* Fallback for browsers that don't support :has() selector */
+.question-layout-with-side-image .dropdown-matching-container {
+  max-width: calc(100% - 24px); /* Account for media panel */
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+}
+
+.question-layout-with-side-image .dropdown-matching-grid {
+  max-width: 100%;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+}
+
+.question-layout-with-side-image .dropdown-matching-container:not(.text-mode) .dropdown-matching-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Smaller minimum width when side image is present */
+  max-width: 100%;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+}
+
+
+.dropdown-matching-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Image Mode Grid Layout */
+.dropdown-matching-container:not(.text-mode) .dropdown-matching-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* no side image */
+  /* grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); */
+  gap: 12px;
+  max-width: 100%;
+  padding-bottom: 0; /* Remove excessive padding */
+  align-items: start;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+}
+.view-answer-mode:has(.media-panel) .dropdown-matching-container:not(.text-mode) .dropdown-matching-grid {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+ 
+}
+
+/* Text Mode Header */
+.text-matching-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 20px;
+  font-size: 20px;
+  margin-bottom: 10px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.text-matching-header-left,
+.text-matching-header-right {
+  color: #003158;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin: 0;
+}
+
+.dropdown-matching-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  overflow: hidden; /* Prevent card content from overflowing */
+  transition: none;
+  box-shadow: none;
+  padding: 0;
+  z-index: 0; /* Default z-index */
+}
+
+/* When custom-dropdown-trigger has open class, increase z-index of dropdown-matching-card */
+.custom-dropdown-trigger.open ~ .dropdown-matching-card,
+.custom-dropdown-trigger.open + .dropdown-matching-card,
+.dropdown-matching-card:has(.custom-dropdown-trigger.open) {
+  z-index: 100;
+}
+
+.dropdown-matching-card:hover {
+  box-shadow: none;
+  transform: none;
+}
+
+/* Image Mode Card Styling */
+.dropdown-matching-container:not(.text-mode) .dropdown-matching-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  max-width: 350px; /* Reduced max-width to prevent overflow */
+  width: 100%; /* Ensure full width within constraints */
+  margin: 0 auto;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+  position: relative; /* Ensure proper positioning context for dropdowns */
+  z-index: 0; /* Default z-index - will be overridden when dropdown is open */
+}
+
+/* When custom-dropdown-trigger has open class in image mode, increase z-index */
+.dropdown-matching-container:not(.text-mode) .dropdown-matching-card:has(.custom-dropdown-trigger.open),
+.dropdown-matching-container:not(.text-mode) .custom-dropdown-trigger.open ~ .dropdown-matching-card,
+.dropdown-matching-container:not(.text-mode) .custom-dropdown-trigger.open + .dropdown-matching-card {
+  z-index: 100;
+}
+.dropdown-matching-container:not(.text-mode) .dropdown-matching-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  /* transform: translateY(-1px); */
+}
+
+.text-rows { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+  padding: 0;
+  margin-bottom: 0;
+}
+
+/* Enable scrolling when allow-scroll class is present */
+.dropdown-matching-container.allow-scroll .dropdown-matching-grid,
+.dropdown-matching-container.allow-scroll .text-rows {
+  max-height: 400px;
+  overflow-y: visible;
+  /* overflow-x: hidden; */
+}
+
+/* Smooth scrolling */
+.dropdown-matching-container.allow-scroll .dropdown-matching-grid,
+.dropdown-matching-container.allow-scroll .text-rows {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f7fafc;
+}
+
+/* Webkit scrollbar styling */
+.dropdown-matching-container.allow-scroll .dropdown-matching-grid::-webkit-scrollbar,
+.dropdown-matching-container.allow-scroll .text-rows::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dropdown-matching-container.allow-scroll .dropdown-matching-grid::-webkit-scrollbar-track,
+.dropdown-matching-container.allow-scroll .text-rows::-webkit-scrollbar-track {
+  background: #f7fafc;
+  border-radius: 4px;
+}
+
+.dropdown-matching-container.allow-scroll .dropdown-matching-grid::-webkit-scrollbar-thumb,
+.dropdown-matching-container.allow-scroll .text-rows::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+.dropdown-matching-container.allow-scroll .dropdown-matching-grid::-webkit-scrollbar-thumb:hover,
+.dropdown-matching-container.allow-scroll .text-rows::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+.text-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  transition: none;
+  font-size: 1.2rem;
+}
+
+.text-row:hover {
+  background: transparent;
+  border: none;
+}
+
+.text-row-left {
+  position: relative;
+  color: #333;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.text-row-right { 
+  position: relative;
+  color: #666;
+  font-weight: 400;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin: 0;
+  max-width: 200px !important;
+}
+.text-row-right .custom-dropdown{
+  border: none;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ensure dropdown options match trigger width exactly */
+.text-row-right .custom-dropdown .custom-dropdown-options {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  left: 0 !important;
+  /* Don't use right: 0 to prevent expanding beyond trigger width */
+  box-sizing: border-box !important;
+}
+.text-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 0;
+}
+
+.text-col-left, .text-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.text-col-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  transition: none;
+  font-size: 20px;
+}
+
+.text-col-item:hover {
+  background: transparent;
+  border: none;
+}
+
+.text-col-label { 
+  color: #333;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.text-col-select { 
+  position: relative;
+  color: #666;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Image Mode Image Styling */
+.dropdown-matching-image {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+  height: auto;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Prevent image from overflowing */
+  border-radius: 6px;
+  margin-bottom: 1px;
+  border: 1px solid #e5e7eb;
+}
+
+.matching-image {
+  width: 100%;
+  height: auto;
+  max-height: 110px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto;
+  max-width: 100%; /* Ensure image doesn't exceed container width */
+}
+
+.dropdown-matching-select {
+  position: relative;
+  padding: 0;
+  background: transparent;
+  border: none;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+  z-index: 1; /* Ensure proper stacking context */
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ensure dropdown options match trigger width in image mode */
+.dropdown-matching-select .custom-dropdown .custom-dropdown-options {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  left: 0 !important;
+  /* Don't use right: 0 to prevent expanding beyond trigger width */
+  box-sizing: border-box !important;
+}
+
+/* Custom Dropdown Styles */
+.custom-dropdown {
+  position: relative;
+  width: 100%;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+  z-index: 1; /* Ensure proper stacking context */
+}
+
+.custom-dropdown-trigger {
+  width: 100%;
+  padding: 10px 12px;
+  padding-right: 32px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #374151;
+  font-style: normal;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  min-height: 44px; /* iOS minimum touch target */
+  min-width: 180px;
+  /* Remove overflow: hidden to allow dropdown options to be visible */
+  z-index: 1; /* Ensure proper stacking context */
+}
+
+.custom-dropdown-trigger:hover:not(.disabled) {
+  border-color: #003158;
+}
+
+.custom-dropdown-trigger.open {
+  border-color: #003158;
+  border-width: 2px;
+}
+
+.custom-dropdown-trigger.disabled {
+  background: #f0f0f0;
+  color: #999;
+  cursor: not-allowed;
+  opacity: 0.7;
+  border-color: #ddd;
+}
+
+.custom-dropdown-value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-dropdown-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #003158;
+  font-size: 10px;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+  z-index: 1;
+}
+
+.custom-dropdown-trigger.open .custom-dropdown-arrow {
+  transform: translateY(-50%) rotate(180deg);
+  color: #003158;
+}
+
+/* Ensure open dropdowns always appear on top */
+.custom-dropdown.open .custom-dropdown-options {
+  z-index: 999999 !important; /* Extremely high z-index for open dropdowns */
+  position: absolute !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Prevent other elements from interfering with open dropdowns */
+.custom-dropdown.open {
+  z-index: 999998 !important; /* High z-index for the container when open */
+  position: relative !important;
+}
+
+.custom-dropdown-options {
+  position: absolute;
+  left: 0;
+  /* Don't use right: 0 to prevent expanding beyond trigger width */
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 999999 !important; /* Extremely high z-index to ensure dropdown appears above ALL other elements */
+  max-height: 300px; /* Allow more height for options with images and wrapped text */
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  /* Ensure dropdown options match the trigger width exactly */
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.custom-dropdown-options.bottom {
+  top: 100%;
+  margin-top: 2px;
+}
+
+.custom-dropdown-options.top {
+  bottom: 100%;
+  margin-bottom: 2px;
+}
+
+/* Smart positioning to prevent off-screen dropdowns */
+.custom-dropdown-options.auto-position {
+  /* Will be positioned via JavaScript based on available space */
+  top: auto;
+  bottom: auto;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Ensure dropdown stays within viewport */
+.custom-dropdown-options.viewport-constrained {
+  max-height: calc(100vh - 100px);
+  max-width: calc(100vw - 20px);
+}
+
+/* Enhanced positioning for player wrapper context */
+.custom-dropdown-options {
+  position: absolute;
+  z-index: 999999 !important; /* Extremely high z-index */
+}
+
+/* Ensure dropdowns stay within their containers */
+.player_wrapper .custom-dropdown {
+  position: relative;
+  z-index: 1;
+}
+
+.player_wrapper .custom-dropdown-options {
+  position: absolute;
+  z-index: 999999 !important; /* Extremely high z-index */
+}
+
+/* Specific constraints for image-text containers - REMOVE THESE CONSTRAINTS */
+/* These constraints are preventing dropdowns from opening properly */
+/*
+.image-text-container-with-side-image .custom-dropdown-options,
+.image-text-container-no-side-image .custom-dropdown-options,
+.image-text-side-media-container .custom-dropdown-options {
+  max-width: 100%;
+  width: 100%;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+}
+*/
+
+/* Ensure dropdown options don't overflow their parent containers - REMOVE THESE CONSTRAINTS */
+/* These constraints are preventing dropdowns from opening properly */
+/*
+.image-text-option .custom-dropdown-options,
+.image-text-side-media-option .custom-dropdown-options {
+  max-width: calc(100% - 4px);
+  width: calc(100% - 4px);
+  left: 2px;
+  right: 2px;
+}
+*/
+
+/* Container overflow handling for image-text options - REMOVE THESE CONSTRAINTS */
+/* These constraints are preventing dropdowns from opening properly */
+/*
+.image-text-option .custom-dropdown,
+.image-text-side-media-option .custom-dropdown {
+  position: relative;
+  z-index: 1;
+}
+
+.image-text-option .custom-dropdown-options,
+.image-text-side-media-option .custom-dropdown-options {
+  position: absolute;
+  z-index: 1000;
+  max-width: 100%;
+  overflow: visible;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+*/
+
+.custom-dropdown-option {
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: #333;
+  background: white;
+  font-style: normal;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
+  height: 60px; /* Fixed height for all options */
+  min-height: 60px;
+  max-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+/* Options with images */
+.custom-dropdown-option.has-image {
+  height: 260px;
+  min-height: 260px;
+  max-height: 260px;
+}
+
+/* Image container in dropdown options */
+.custom-dropdown-option-image {
+  flex-shrink: 0;
+  width: 350px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #f8f9fa;
+}
+
+.dropdown-option-media {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Text in dropdown options - allow wrapping */
+.custom-dropdown-option-text {
+  flex: 1;
+  overflow: hidden;   
+  font-size: 20px;
+  text-overflow: ellipsis;
+  white-space: normal;
+  word-wrap: break-word;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-height: 2.8em; /* 2 lines * 1.4 line-height */
+}
+
+.custom-dropdown-option:last-child {
+  border-bottom: none;
+}
+
+.custom-dropdown-option:hover {
+  background: #f8f9fa;
+}
+
+.custom-dropdown-option.selected {
+  background: #e3f2fd;
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.custom-dropdown-option.selected:hover {
+  background: #bbdefb;
+}
+
+/* Legacy select styles for fallback */
+.matching-dropdown {
+  width: 100%;
+  /* padding: 5px; */
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #374151;
+  font-style: normal;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.2s ease;
+}
+
+.matching-dropdown:focus {
+  outline: none;
+  border-color: #003158;
+  border-width: 2px;
+}
+
+.matching-dropdown:hover {
+  border-color: #003158;
+}
+
+.matching-dropdown:disabled {
+  background: #f0f0f0;
+  color: #999;
+  cursor: not-allowed;
+  opacity: 0.7;
+  border-color: #ddd;
+}
+
+.matching-dropdown option {
+  padding: 8px;
+  font-size: 1rem;
+  color: #333;
+  background: white;
+  font-style: normal;
+}
+
+.matching-dropdown option:disabled {
+  color: #999;
+  font-style: italic;
+}
+
+/* Dropdown Arrow - Fixed positioning for both modes */
+.dropdown-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #003158;
+  font-size: 10px;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+  z-index: 1;
+}
+
+.matching-dropdown:focus + .dropdown-arrow {
+  transform: translateY(-50%) rotate(180deg);
+  color: #003158;
+}
+
+/* Submit Button */
+.submit-section {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.submit-button {
+  background: #f5f5f5;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-family: 'ROBOTO_M', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 600;
+  text-transform: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.submit-button:hover:not(.disabled) {
+  background: #e5e5e5;
+  border-color: #ccc;
+}
+
+.submit-button:active:not(.disabled) {
+  background: #ddd;
+}
+
+.submit-button.disabled {
+  background: #f0f0f0;
+  color: #999;
+  cursor: not-allowed;
+  opacity: 0.7;
+  border-color: #ddd;
+}
+
+.submit-button.disabled:hover {
+  background: #f0f0f0;
+}
+
+
+/* RTL Support for Arabic */
+[dir="rtl"] .dropdown-matching-grid {
+  direction: rtl;
+}
+
+[dir="rtl"] .custom-dropdown-arrow {
+  right: auto;
+  left: 16px;
+}
+
+[dir="rtl"] .custom-dropdown-trigger {
+  padding-right: 12px;
+  padding-left: 40px;
+}
+
+[dir="rtl"] .dropdown-arrow {
+  right: auto;
+  left: 16px;
+}
+
+
+/* ===== INCORRECT ANSWER STYLING ===== */
+.incorrect-answer {
+  /* border: 2px solid #dc3545 !important;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25) !important; */
+}
+
+/* Specific styling for different option types when incorrect */
+.dropdown-matching-card.incorrect-answer,
+.text-row.incorrect-answer {
+  /* border: 2px solid #dc3545 !important;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25) !important; */
+}
+
+/* Ensure incorrect styling is visible in view answer mode */
+.view-answer-mode .dropdown-matching-card.incorrect-answer,
+.view-answer-mode .text-row.incorrect-answer {
+  /* border: 2px solid #dc3545 !important;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25) !important; */
+}
+
+/* ===== INCORRECT DROPDOWN STYLING ===== */
+.custom-dropdown-trigger.incorrect-answer {
+  /* border: 2px solid #dc3545 !important;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25) !important; */
+}
+
+/* Ensure incorrect dropdown styling is visible in view answer mode */
+.view-answer-mode .custom-dropdown-trigger.incorrect-answer {
+  /* border: 2px solid #dc3545 !important;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.25) !important; */
+}
+
+/* ===== CORRECT DROPDOWN STYLING ===== */
+.custom-dropdown-trigger.correct-answer {
+  /* border: 2px solid #28a745 !important;
+  box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.25) !important; */
+}
+
+/* Ensure correct dropdown styling is visible in view answer mode */
+.view-answer-mode .custom-dropdown-trigger.correct-answer {
+  /* border: 2px solid #28a745 !important; */
+  /* box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.25) !important; */
+}

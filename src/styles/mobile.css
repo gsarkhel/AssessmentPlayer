@@ -1,0 +1,522 @@
+/* Mobile CSS - Optimized for mobile devices */
+
+/* Mobile-specific CSS custom properties */
+.device-mobile {
+  --font-size-xs: 0.625rem;
+  --font-size-sm: 0.75rem;
+  --font-size-base: 0.875rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.125rem;
+  --font-size-2xl: 1.25rem;
+  --font-size-3xl: 1.5rem;
+  --font-size-4xl: 1.75rem;
+  
+  /* Viewport Width (vw) Scaling for Mobile */
+  --font-size-vw-xs: 1.2vw;
+  --font-size-vw-sm: 1.3vw;
+  --font-size-vw-base: 1.5vw;
+  --font-size-vw-lg: 2vw;
+  
+  /* Relative Unit Scaling (em/rem) for Mobile */
+  --font-size-em-xs: 1.2em;
+  --font-size-em-sm: 1.25em;
+  --font-size-em-base: 1.3em;
+  --font-size-em-lg: 1.6em;
+  --font-size-em-xl: 1.7em;
+  --font-size-em-2xl: 2em;
+  
+  --spacing-xs: 0.125rem;
+  --spacing-sm: 0.25rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1rem;
+  --spacing-xl: 1.5rem;
+  --spacing-2xl: 2rem;
+  
+  /* Percentage-Based Scaling for Mobile */
+  --width-full: 100%;
+  --width-sixty: 60%;
+  --width-seventy: 70%;
+  --width-eighty-five: 85%;
+  --width-ninety: 90%;
+  
+  --border-radius-sm: 0.125rem;
+  --border-radius-md: 0.25rem;
+  --border-radius-lg: 0.5rem;
+  --border-radius-xl: 0.75rem;
+  --border-radius-2xl: 1rem;
+}
+
+/* Mobile-specific base styles */
+.device-mobile body {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.device-mobile h1 { font-size: var(--font-size-3xl); }
+.device-mobile h2 { font-size: var(--font-size-2xl); }
+.device-mobile h3 { font-size: var(--font-size-xl); }
+.device-mobile h4 { font-size: var(--font-size-lg); }
+.device-mobile h5 { font-size: var(--font-size-base); }
+.device-mobile h6 { font-size: var(--font-size-sm); }
+
+/* Mobile button styles */
+.device-mobile button {
+  min-height: 44px; /* iOS minimum touch target */
+  min-width: 44px;
+  font-size: var(--font-size-base);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  touch-action: manipulation;
+}
+
+.device-mobile button:active {
+  transform: scale(0.98);
+}
+
+/* Mobile form elements */
+.device-mobile input,
+.device-mobile textarea,
+.device-mobile select {
+  font-size: var(--font-size-base);
+  padding: var(--spacing-sm) var(--spacing-md);
+  min-height: 44px;
+  border-radius: var(--border-radius-md);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.device-mobile input[type="file"] {
+  min-height: auto;
+}
+
+/* Mobile container */
+.device-mobile .container {
+  padding: 0 var(--spacing-sm);
+  max-width: 100%;
+}
+
+/* Mobile navigation */
+.device-mobile .header {
+  height: 50px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.device-mobile .logo_container img {
+  height: 30px;
+}
+
+.device-mobile .assessment_info {
+  font-size: var(--font-size-sm);
+  margin-right: 0;
+  padding-left: var(--spacing-sm);
+}
+
+.device-mobile .assessment_title {
+  font-size: var(--font-size-sm);
+}
+
+.device-mobile .assessment_subtitle {
+  font-size: var(--font-size-base);
+}
+
+/* Mobile card styles */
+.device-mobile .card-box {
+  height: 4rem;
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: var(--spacing-sm);
+}
+
+.device-mobile .info-boxes {
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.device-mobile .info-box {
+  height: 60px;
+  padding: var(--spacing-sm);
+  min-width: auto;
+  border-radius: var(--border-radius-lg);
+}
+
+.device-mobile .card-title {
+  font-size: var(--font-size-xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.device-mobile .card-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* Mobile image styles */
+.device-mobile .image-box {
+  margin-top: var(--spacing-md);
+}
+
+.device-mobile .image-box img {
+  height: 15rem;
+  border-radius: var(--border-radius-lg);
+}
+
+/* Mobile language selection */
+.device-mobile .langPageLeftpanel {
+  width: 100%;
+  height: 200px;
+  margin: var(--spacing-sm);
+  border-radius: var(--border-radius-xl);
+}
+
+.device-mobile .langPageRightpanel {
+  width: 100%;
+  height: auto;
+  padding: var(--spacing-md);
+}
+
+.device-mobile .dropDownBox {
+  width: 100%;
+  height: 50px;
+  top: auto;
+  left: auto;
+  border-radius: var(--border-radius-md);
+}
+
+/* Mobile-specific media queries */
+
+/* Large Mobile */
+@media (max-width: 767px) {
+  .device-mobile .container {
+    padding: 0 var(--spacing-sm);
+    max-width: 100%;
+  }
+  
+  .device-mobile .header {
+    padding: var(--spacing-sm) var(--spacing-md);
+    height: 50px;
+  }
+  
+  .device-mobile .logo_container img {
+    height: 30px;
+  }
+  
+  .device-mobile .assessment_info {
+    font-size: var(--font-size-sm);
+    margin-right: 0;
+  }
+  
+  .device-mobile .card-box {
+    height: 4rem;
+    padding: var(--spacing-sm);
+  }
+  
+  .device-mobile .info-box {
+    height: 60px;
+    padding: var(--spacing-sm);
+  }
+  
+  /* Large Mobile Scaling Adjustments */
+  .device-mobile .question-title {
+    font-size: var(--font-size-vw-lg, 2vw);
+  }
+  
+  .device-mobile .question-text {
+    font-size: var(--font-size-vw-sm, 1.3vw);
+  }
+  
+  .device-mobile .option-text {
+    font-size: var(--font-size-vw-base, 1.5vw);
+  }
+  
+  .device-mobile .assessment_info {
+    font-size: var(--font-size-vw-base, 1.5vw);
+  }
+}
+
+/* Specific Device Widths */
+
+/* 360px specific adjustments */
+@media screen and (device-width: 360px) {
+  .device-mobile .container {
+    padding: 0 var(--spacing-xs);
+  }
+  
+  .device-mobile .header {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    height: 45px;
+  }
+  
+  .device-mobile .logo_container img {
+    height: 22px;
+  }
+  
+  .device-mobile .assessment_info {
+    font-size: var(--font-size-xs);
+  }
+  
+  .device-mobile .card-box {
+    height: 3rem;
+    padding: var(--spacing-xs);
+  }
+  
+  .device-mobile .info-box {
+    height: 45px;
+    padding: var(--spacing-xs);
+  }
+  
+  /* 360px Scaling Adjustments */
+  .device-mobile .question-title {
+    font-size: var(--font-size-vw-lg, 2vw);
+  }
+  
+  .device-mobile .question-text {
+    font-size: var(--font-size-vw-sm, 1.3vw);
+  }
+  
+  .device-mobile .option-text {
+    font-size: var(--font-size-vw-base, 1.5vw);
+  }
+}
+
+/* 375px specific adjustments */
+@media screen and (device-width: 375px) {
+  .device-mobile .container {
+    padding: 0 var(--spacing-xs);
+  }
+  
+  .device-mobile .header {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    height: 48px;
+  }
+  
+  .device-mobile .logo_container img {
+    height: 24px;
+  }
+  
+  .device-mobile .assessment_info {
+    font-size: var(--font-size-xs);
+  }
+  
+  .device-mobile .card-box {
+    height: 3.2rem;
+    padding: var(--spacing-xs);
+  }
+  
+  .device-mobile .info-box {
+    height: 48px;
+    padding: var(--spacing-xs);
+  }
+  
+  /* 375px Scaling Adjustments */
+  .device-mobile .question-title {
+    font-size: var(--font-size-vw-lg, 2vw);
+  }
+  
+  .device-mobile .question-text {
+    font-size: var(--font-size-vw-sm, 1.3vw);
+  }
+  
+  .device-mobile .option-text {
+    font-size: var(--font-size-vw-base, 1.5vw);
+  }
+}
+
+/* 414px specific adjustments */
+@media screen and (device-width: 414px) {
+  .device-mobile .container {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .device-mobile .header {
+    padding: var(--spacing-sm) var(--spacing-md);
+    height: 52px;
+  }
+  
+  .device-mobile .logo_container img {
+    height: 28px;
+  }
+  
+  .device-mobile .assessment_info {
+    font-size: var(--font-size-sm);
+  }
+  
+  .device-mobile .card-box {
+    height: 4.2rem;
+    padding: var(--spacing-sm);
+  }
+  
+  .device-mobile .info-box {
+    height: 65px;
+    padding: var(--spacing-sm);
+  }
+  
+  /* 414px Scaling Adjustments */
+  .device-mobile .question-title {
+    font-size: var(--font-size-vw-lg, 2vw);
+  }
+  
+  .device-mobile .question-text {
+    font-size: var(--font-size-vw-sm, 1.3vw);
+  }
+  
+  .device-mobile .option-text {
+    font-size: var(--font-size-vw-base, 1.5vw);
+  }
+}
+
+/* General Mobile Small Screen */
+@media (max-width: 480px) {
+  .device-mobile .container {
+    padding: 0 var(--spacing-xs);
+  }
+  
+  .device-mobile .header {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+  
+  .device-mobile .logo_container img {
+    height: 25px;
+  }
+  
+  .device-mobile .assessment_info {
+    font-size: var(--font-size-xs);
+  }
+  
+  .device-mobile .card-box {
+    height: 3.5rem;
+    padding: var(--spacing-xs);
+  }
+  
+  .device-mobile .info-box {
+    height: 50px;
+    padding: var(--spacing-xs);
+  }
+}
+
+@media (max-width: 360px) {
+  .device-mobile {
+    --font-size-base: 0.8125rem;
+    --font-size-lg: 0.9375rem;
+    --font-size-xl: 1rem;
+  }
+  
+  .device-mobile .header {
+    height: 45px;
+  }
+  
+  .device-mobile .logo_container img {
+    height: 22px;
+  }
+  
+  .device-mobile .card-box {
+    height: 3rem;
+  }
+  
+  .device-mobile .info-box {
+    height: 45px;
+  }
+}
+
+/* Mobile orientation-specific styles */
+.device-mobile.orientation-portrait .langPageLeftpanel {
+  height: 150px;
+}
+
+.device-mobile.orientation-landscape .langPageLeftpanel {
+  height: 120px;
+}
+
+.device-mobile.orientation-landscape .langPageRightpanel {
+  padding: var(--spacing-sm);
+}
+
+/* Mobile touch interactions */
+.device-mobile * {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.device-mobile input,
+.device-mobile textarea {
+  -webkit-user-select: text;
+  -khtml-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Mobile scrollbar styles */
+.device-mobile ::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.device-mobile ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.device-mobile ::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 2px;
+}
+
+/* Mobile focus styles */
+.device-mobile button:focus,
+.device-mobile input:focus,
+.device-mobile textarea:focus,
+.device-mobile select:focus {
+  /* outline: 2px solid var(--primary-color);
+  outline-offset: 1px; */
+}
+
+/* Mobile loading states */
+.device-mobile .loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.device-mobile .loading::after {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-color);
+  border-top: 2px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Mobile error states */
+.device-mobile .error {
+  padding: var(--spacing-md);
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: var(--border-radius-md);
+  color: @3685c0;
+  text-align: center;
+}
+
+/* Mobile success states */
+.device-mobile .success {
+  padding: var(--spacing-md);
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--border-radius-md);
+  color: #16a34a;
+  text-align: center;
+}

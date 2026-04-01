@@ -1,0 +1,444 @@
+/* ===== SEQUENCING TEMPLATES CSS - Corporate Design ===== */
+
+/* Droppable container - ensures vertical dragging only */
+.sequencing-droppable-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  min-height: 50px;
+  overflow: visible;
+}
+
+/* Ensure vertical-only dragging - constrain horizontal movement */
+.sequencing-droppable-container [data-rbd-draggable-context-id] {
+  position: relative;
+}
+
+/* Dragged element should follow cursor vertically only */
+.sequencing-droppable-container [data-rbd-draggable-context-id][data-rbd-dragging-context-id] {
+  position: fixed !important;
+  z-index: 1000 !important;
+  pointer-events: none;
+  /* Constrain horizontal position - keep original left position */
+  /* The library will handle vertical (top) positioning */
+}
+
+/* Base styles for all sequencing options */
+.sequencing-text-only-option,
+.sequencing-text-side-image-option,
+.sequencing-image-text-option,
+.sequencing-empty-box-option {
+  user-select: none;
+  padding: 15px 16px;
+  margin-bottom: 12px;
+  background-color: #ffffff;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 1000px;
+  font-size: 22px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #2d3748;
+  min-height: 56px;
+  position: relative;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* Make entire option draggable */
+  cursor: grab;
+  touch-action: none;
+}
+
+/* Hover state */
+.sequencing-text-only-option:hover,
+.sequencing-text-side-image-option:hover,
+.sequencing-image-text-option:hover,
+.sequencing-empty-box-option:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  cursor: grab;
+  /* transform: translateY(-1px); */
+}
+
+/* Active/dragging cursor */
+.sequencing-text-only-option:active,
+.sequencing-text-side-image-option:active,
+.sequencing-image-text-option:active,
+.sequencing-empty-box-option:active {
+  cursor: grabbing;
+  /* max-width: 30px !important; */
+}
+
+/* Dragging state */
+.sequencing-text-only-option.dragging,
+.sequencing-text-side-image-option.dragging,
+.sequencing-image-text-option.dragging,
+.sequencing-empty-box-option.dragging {
+  background-color: rgba(0, 49, 88, 0.1) !important; /* Light shade of #003158 */
+  border-color: #003158 !important;
+  border-width: 2px !important;
+  box-shadow: 0 4px 12px rgba(0, 49, 88, 0.25);
+  /* Ensure proper positioning during drag */
+  position: fixed !important;
+  z-index: 1000 !important;
+  /* Maintain width during drag */
+  max-width: 600px !important;
+  /* min-width: 300px !important; */
+  /* Ensure images inside maintain their appearance during drag */
+  opacity: 1 !important;
+  /* Cursor should be grabbing */
+  cursor: grabbing !important;
+  pointer-events: none;
+  /* Horizontal position is locked via inline style (left property) */
+  /* Vertical movement is handled via transform: translateY() in inline style */
+}
+
+/* Ensure images maintain their appearance during drag */
+.sequencing-text-side-image-option.dragging .sequencing-side-image,
+.sequencing-image-text-option.dragging .sequencing-main-image {
+  /* Prevent image scaling during drag */
+  transform: none !important;
+  /* Ensure images are visible and maintain size */
+  opacity: 1 !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.sequencing-image-text-option.dragging .sequencing-main-image {
+  width: 64px !important;
+  height: 64px !important;
+}
+
+/* Ensure image content maintains aspect ratio during drag */
+.sequencing-text-side-image-option.dragging .side-media-content,
+.sequencing-image-text-option.dragging .main-media-content {
+  /* Maintain image aspect ratio and size */
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  /* Prevent any transforms on the image itself */
+  transform: none !important;
+}
+
+/* Ensure drag handle maintains appearance during drag */
+.sequencing-text-only-option.dragging .sequencing-drag-handle,
+.sequencing-text-side-image-option.dragging .sequencing-drag-handle,
+.sequencing-image-text-option.dragging .sequencing-drag-handle,
+.sequencing-empty-box-option.dragging .sequencing-drag-handle {
+  /* Maintain drag handle size and appearance */
+  transform: none !important;
+  opacity: 1 !important;
+  cursor: grabbing !important;
+}
+
+/* Drag handle styles - Visual indicator only, entire option is draggable */
+.sequencing-drag-handle {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  flex-shrink: 0;
+  cursor: inherit;
+  background-color: #f7fafc;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
+  /* Visual indicator only - doesn't need special cursor */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Drag handle hover - subtle visual feedback */
+.sequencing-text-only-option:hover .sequencing-drag-handle,
+.sequencing-text-side-image-option:hover .sequencing-drag-handle,
+.sequencing-image-text-option:hover .sequencing-drag-handle,
+.sequencing-empty-box-option:hover .sequencing-drag-handle {
+  background-color: #edf2f7;
+  border-color: #cbd5e0;
+}
+
+/* Prevent text selection during drag */
+.sequencing-text-only-option,
+.sequencing-text-side-image-option,
+.sequencing-image-text-option,
+.sequencing-empty-box-option {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.drag-icon {
+  width:  35px;
+  height: 35px;
+  color: #718096;
+  opacity: 0.8;
+}
+
+/* Text label styles */
+.sequencing-text-label {
+  font-weight: 500;
+  font-size: 25px;
+  flex: 1;
+  line-height: 1.4;
+  color: #2d3748;
+  letter-spacing: 0.01em;
+}
+
+/* ===== TEXT ONLY TEMPLATE ===== */
+/* Simple layout - just drag handle and text */
+/* Styles are inherited from base .sequencing-text-only-option */
+
+/* ===== TEXT WITH SIDE IMAGE TEMPLATE ===== */
+/* Layout: drag handle | side image | text */
+/* Styles are inherited from base .sequencing-text-side-image-option */
+
+.sequencing-side-image {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin-right: 12px;
+  background-color: #f7fafc;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.sequencing-side-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-color: #cbd5e0;
+}
+
+.sequencing-side-image:active {
+  transform: scale(0.98);
+}
+
+.side-media-content {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.side-media-fallback {
+  font-size: 16px;
+  color: #a0aec0;
+  text-align: center;
+}
+
+/* ===== IMAGE WITH TEXT TEMPLATE ===== */
+.sequencing-image-text-option {
+  /* Layout: drag handle | main image | text */
+  padding: 16px 20px;
+  min-height: 72px;
+}
+
+.sequencing-main-image {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  margin-right: 16px;
+  background-color: #f7fafc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+}
+
+.sequencing-main-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-color: #cbd5e0;
+}
+
+.sequencing-main-image:active {
+  transform: scale(0.95);
+}
+
+.main-media-content {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.main-media-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f7fafc;
+  color: #a0aec0;
+  font-size: 24px;
+  border-radius: 6px;
+}
+
+/* ===== RTL SUPPORT ===== */
+[dir="rtl"] .sequencing-drag-handle {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+[dir="rtl"] .sequencing-side-image,
+[dir="rtl"] .sequencing-main-image {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+/* ===== EMPTY BOX SEQUENCING TEMPLATE ===== */
+.sequencing-empty-box-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sequencing-empty-box {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  border: 2px dashed #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sequencing-empty-box .empty-box-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+}
+
+.sequencing-text-label {
+  flex: 1;
+  font-weight: 500;
+  color: #2d3748;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* Text truncation for sequencing questions */
+.truncate-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+
+/* Focus styles for keyboard navigation */
+.sequencing-text-only-option:focus-within,
+.sequencing-text-side-image-option:focus-within,
+.sequencing-image-text-option:focus-within {
+  outline: 2px solid #3182ce;
+  outline-offset: 2px;
+  border-color: #3182ce;
+}
+
+
+/* ===== VIEW ANSWER MODE STYLES ===== */
+.view-answer-mode .sequencing-text-only-option,
+.view-answer-mode .sequencing-text-side-image-option,
+.view-answer-mode .sequencing-image-text-option {
+  cursor: default;
+  opacity: 1;
+  pointer-events: none;
+  transition: none;
+}
+
+.view-answer-mode .sequencing-text-only-option:hover,
+.view-answer-mode .sequencing-text-side-image-option:hover,
+.view-answer-mode .sequencing-image-text-option:hover {
+  transform: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.view-answer-mode .sequencing-drag-handle {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.view-answer-mode .sequencing-drag-handle:hover {
+  background-color: #f7fafc;
+  border-color: #e2e8f0;
+  transform: none;
+}
+
+/* ===== CORPORATE THEME ENHANCEMENTS ===== */
+
+/* Professional color variations */
+.sequencing-text-only-option.corporate-primary,
+.sequencing-text-side-image-option.corporate-primary,
+.sequencing-image-text-option.corporate-primary {
+  border-color: #3182ce;
+  background-color: #ebf8ff;
+}
+
+.sequencing-text-only-option.corporate-secondary,
+.sequencing-text-side-image-option.corporate-secondary,
+.sequencing-image-text-option.corporate-secondary {
+  border-color: #38a169;
+  background-color: #f0fff4;
+}
+
+.sequencing-text-only-option.corporate-accent,
+.sequencing-text-side-image-option.corporate-accent,
+.sequencing-image-text-option.corporate-accent {
+  border-color: #d69e2e;
+  background-color: #fffbeb;
+}
+
+/* Enhanced focus states for corporate look */
+.sequencing-text-only-option:focus,
+.sequencing-text-side-image-option:focus,
+.sequencing-image-text-option:focus {
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+/* Professional loading states */
+.sequencing-text-only-option.loading,
+.sequencing-text-side-image-option.loading,
+.sequencing-image-text-option.loading {
+  background: linear-gradient(90deg, #f7fafc 25%, #edf2f7 50%, #f7fafc 75%);
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
